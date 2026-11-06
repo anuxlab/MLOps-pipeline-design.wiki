@@ -1,17 +1,25 @@
 ## MLOps Pipeline Design
 
 - [[Home]]
-- **Understand**
-  - [[Project Overview]]
-  - [[Architecture]]
-  - [[MLOps Lifecycle]]
-- **Implementation**
-  - [[Phase Guides]]
-  - [[Testing and Failure Handling]]
-  - [[Reproducing the Experiments]]
-- **Evidence**
-  - [[Experiments and Results]]
+- **Project**
+  - [[01 - Project Overview]]
+  - [[02 - Inspiration and MLOps Foundations]]
+  - [[03 - Architecture and Design]]
+  - [[04 - Lifecycle and Pipeline Orchestration]]
+- **Implementation phases**
+  - [[Phase 1 - Baseline ML]]
+  - [[Phase 2 - Continuous Integration]]
+  - [[Phase 3 - Continuous Training]]
+  - [[Phase 4 - Continuous Delivery]]
+  - [[Phase 5 - Integrated Orchestration]]
+  - [[Phase 6 - Monitoring]]
+  - [[Phase 7 - Benchmarking]]
+- **Evaluation**
+  - [[Experiments, Results and Evidence]]
+  - [[Test Catalogue]]
+  - [[Limitations, Threats to Validity and Roadmap]]
 - **Further reading**
-  - [[Documentation and References]]
-  - [[Limitations and Roadmap]]
-  - [[FAQ]]
+  - [[Platform Comparison]]
+  - [[Production Use Cases and Release Patterns]]
+  - [[Technical FAQ]]
+  - [[Research Report and References]]

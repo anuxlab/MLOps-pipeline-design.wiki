@@ -1,30 +1,29 @@
-# MLOps Pipeline Design — GitHub Wiki source
+# Expanded MLOps GitHub Wiki source
 
-This directory contains Markdown pages ready to publish to the repository Wiki.
+This package contains the expanded Wiki pages, including the Google whitepaper inspiration, technical details for all seven phases, evidence, platform comparisons, production patterns, limitations, FAQ and test catalogue.
 
-## Publish
+## Publish to GitHub Wiki
 
-1. Open the source repository on GitHub.
-2. Open the **Wiki** tab and enable/create the Wiki if prompted.
-3. Use **Clone this wiki** to copy its Git URL.
-4. Clone that Wiki repository locally.
-5. Copy these `.md` files into the Wiki clone.
-6. Commit and push.
+1. Open the repository's **Wiki** tab and enable/create it.
+2. Select **Clone this wiki** and copy its Git URL.
+3. Clone the Wiki repository.
+4. Copy all `.md` files from this package into the clone.
+5. Commit and push.
 
 ```bash
 git clone <WIKI_GIT_URL> mlops-wiki
-cp /path/to/MLOps-pipeline-design-wiki/*.md mlops-wiki/
+cp /path/to/MLOps-pipeline-design-wiki-expanded/*.md mlops-wiki/
 cd mlops-wiki
 git add .
-git commit -m "Add structured MLOps project wiki"
+git commit -m "Expand MLOps Wiki with technical phase documentation"
 git push
 ```
 
-The Wiki is backed by a separate Git repository. It is distinct from GitHub Pages (`.github.io`) and from the source repository's normal files.
+The Wiki is a separate Git repository. It is not GitHub Pages and is not published by pushing Markdown files to the source repository's normal branch.
 
 ## Before publishing
 
-- Confirm intended readers have Wiki access.
-- Upload the companion PDF and LaTeX ZIP as repository files or release assets, then update `Documentation-and-References.md`.
-- Verify workflow names and CLI commands against the current repository before adding exact commands.
-- Refresh run IDs and metrics if newer workflow runs supersede this evidence.
+- Upload the companion PDF and LaTeX source ZIP to `docs/` or a GitHub Release.
+- Update the two report links on `Research Report and References.md` to the actual URLs.
+- Check current workflow files and CLI options before adding exact commands.
+- Revalidate run IDs and metrics when new workflow runs supersede this evidence.

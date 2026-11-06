@@ -1,70 +1,54 @@
 # MLOps Pipeline Design
 
-A research-oriented implementation of an end-to-end MLOps lifecycle using **GitHub Actions hosted runners** and controlled synthetic data.
+**An end-to-end, research-oriented MLOps lifecycle implemented with Python and GitHub Actions.**
 
-The project demonstrates baseline ML development, continuous integration (CI), continuous training (CT), continuous delivery (CD), orchestration, monitoring and benchmarking.
+This repository is inspired by Google's whitepaper, **“MLOps: Continuous delivery and automation pipelines in machine learning”**. The whitepaper provides the conceptual foundation for treating ML as a continuously operated system rather than a one-time model-training exercise. This project translates those ideas into a staged, testable laboratory using GitHub Actions hosted runners and controlled synthetic data.
 
-> **Scope:** The registry and delivery stages are filesystem-based simulations. This project demonstrates lifecycle mechanics and evidence handling; it is not a live cloud deployment.
+> **Scope and accuracy note:** The project demonstrates lifecycle engineering and evidence handling. Its model registry and delivery stages are filesystem-based simulations; it does not deploy a live cloud endpoint or claim production readiness.
 
-## At a glance
+## What this project demonstrates
 
-| Dimension | Implementation |
-|---|---|
-| Lifecycle reference | Google Cloud MLOps / CI–CT–CD concepts |
-| Execution | GitHub Actions hosted Ubuntu runners |
-| Data | Controlled synthetic binary-classification data |
-| Stages | 7 |
-| Registry | Versioned filesystem registry and environment pointers |
-| Monitoring | Feature drift, prediction drift, performance and input checks |
-| Experiments | Scenario matrix with machine-readable reports |
-| Cloud credentials | Not required for the demonstrated workflow |
+- CI for source code, data contracts, preprocessing and model-quality checks.
+- CT decisions driven by feature drift and baseline performance.
+- CD with candidate discovery, provenance validation, SHA-256 checks and versioned registry state.
+- Conditional CI → CT → CD orchestration.
+- Monitoring for feature drift, prediction drift, quality degradation and invalid inputs.
+- Scenario-based benchmarking with machine-readable evidence.
 
-## Start here
+## Seven implementation phases
 
-1. [[Project Overview]] — motivation, objectives and scope.
-2. [[Architecture]] — components and end-to-end data flow.
-3. [[MLOps Lifecycle]] — how the seven phases fit together.
-4. [[Phase Guides]] — implementation and validation details.
-5. [[Experiments and Results]] — measured GitHub Actions evidence.
-6. [[Reproducing the Experiments]] — how to run the workflows.
-7. [[Limitations and Roadmap]] — current boundaries and future work.
+| Phase | Focus | GitHub validation |
+|---|---|---:|
+| 1 | Baseline ML infrastructure | `42162795127` |
+| 2 | Continuous Integration | `42163777779` |
+| 3 | Continuous Training | `42175857188` |
+| 4 | Continuous Delivery | `42175951737` |
+| 5 | Integrated orchestration | `42176888963` |
+| 6 | Monitoring and reliability | `42178707720` |
+| 7 | Benchmarking and experiments | `42180186664` |
 
-## Lifecycle overview
+## Recommended reading path
 
-```mermaid
-flowchart TD
-    A[Phase 1: Baseline ML] --> B[Phase 2: CI]
-    B --> C[Phase 3: Continuous Training]
-    C --> D[Phase 4: Continuous Delivery]
-    B --> E[Phase 5: Integrated Orchestration]
-    C --> E
-    D --> E
-    E --> F[Phase 6: Monitoring]
-    F --> G[Phase 7: Benchmarking]
-```
+1. [[01 - Project Overview]]
+2. [[02 - Inspiration and MLOps Foundations]]
+3. [[03 - Architecture and Design]]
+4. [[04 - Lifecycle and Pipeline Orchestration]]
+5. [[Phase 1 - Baseline ML]]
+6. [[Phase 2 - Continuous Integration]]
+7. [[Phase 3 - Continuous Training]]
+8. [[Phase 4 - Continuous Delivery]]
+9. [[Phase 5 - Integrated Orchestration]]
+10. [[Phase 6 - Monitoring]]
+11. [[Phase 7 - Benchmarking]]
+12. [[Experiments, Results and Evidence]]
+13. [[Platform Comparison]]
+14. [[Production Use Cases and Release Patterns]]
+15. [[Limitations, Threats to Validity and Roadmap]]
+16. [[Technical FAQ]]
+17. [[Test Catalogue]]
 
-## Validated project snapshot
+## Project repository
 
-| Phase | GitHub Actions run | Result |
-|---|---:|---|
-| 1 — Baseline | `42162795127` | Accuracy 0.7776; ROC-AUC 0.8618 |
-| 2 — CI | `42163777779` | 11/11 tests passed |
-| 3 — CT | `42175857188` | Covariate-shift candidate promoted |
-| 4 — CD | `42175951737` | Registry version created; checksum verified |
-| 5 — Orchestration | `42176888963` | CI → CT → CD completed |
-| 6 — Monitoring | `42178707720` | Normal scenario healthy; no alerts |
-| 7 — Benchmarking | `42180186664` | 9/9 experiment expectations met |
+[anuxlab/MLOps-pipeline-design](https://github.com/anuxlab/MLOps-pipeline-design)
 
-See [[Experiments and Results]] for details and caveats.
-
-## Design principles
-
-- Reproducibility: workflows are manually triggered and scenarios are explicit.
-- Gating: failed tests, data checks or quality gates block downstream promotion.
-- Provenance: model candidates carry source-run metadata and SHA-256 checksums.
-- Evidence first: validation claims are tied to workflow logs and artifacts.
-- Honest scope: simulated registry/deployment is not represented as production cloud infrastructure.
-
-**Source:** [anuxlab/MLOps-pipeline-design](https://github.com/anuxlab/MLOps-pipeline-design)
-
-See [[Documentation and References]] for the companion research report.
+The companion report is linked from [[Research Report and References]]. The Wiki is the navigable project handbook; the report is the deeper academic/technical companion.
